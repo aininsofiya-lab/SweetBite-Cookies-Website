@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order - SweetBite Cookies</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo-container">
+        <img src="MainPhoto/SweetBite_Logo.png" alt="SweetBites Cookies Logo" class="logo-img">
+        <span class="logo-text">SweetBite Cookies</span>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="order.html" class="nav-active">Order</a></li>
+    </ul>
+</nav>
+
+
+
+<!-- Order Section -->
+<div class="order-container">
+    <h1 class="order-header">Place Your Order</h1>
+    
+    <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+        <div class="form-grid">
+            <div class="customer-info">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="01x-xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea rows="3" placeholder="Street, Postcode, City" required></textarea>
+                </div>
+            </div>
+
+            <div class="order-details">
+                <div class="form-group">
+                    <label>Cookie Category</label>
+                    <select id="cookieTypeSelector" class="type-select" onchange="filterCookies()">
+                        <option value="all">Show All</option>
+                        <option value="classic">Classic Favorites</option>
+                        <option value="premium">Premium Selections</option>
+                        <option value="seasonal">Seasonal Specials</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Cookie</label>
+                    <div class="custom-select-wrapper" id="cookieDropdown">
+                        <div class="custom-select-trigger" id="selectTrigger">
+                            <div class="selected-content" id="selectedVal">
+                                <span>Click to choose...</span>
+                            </div>
+                            <span>▼</span>
+                        </div>
+                        <div class="custom-options" id="optionsList">
+                            <div class="custom-option" data-type="classic" data-price="12" data-name="Chocolate Chipless" data-img="SlideShow/chocolatechiplesscookies.jpg">
+                                <img src="SlideShow/chocolatechiplesscookies.jpg">
+                                <div><b>Chocolate Chipless</b><br><small>Classic - RM12</small></div>
+                            </div>
+                            <div class="custom-option" data-type="classic" data-price="10" data-name="Oatmeal Choc Chip" data-img="SlideShow/OatmealChocChip.jpg">
+                                <img src="SlideShow/OatmealChocChip.jpg">
+                                <div><b>Oatmeal Choc Chip</b><br><small>Classic - RM10</small></div>
+                            </div>
+                            <div class="custom-option" data-type="classic" data-price="11" data-name="Cheesecake Brownie Cookies" data-img="SlideShow/Cheesecake Brownie Cookies.jpg">
+                                <img src="SlideShow/Cheesecake Brownie Cookies.jpg">
+                                <div><b>Cheesecake Brownie Cookies</b><br><small>Classic - RM11</small></div>
+                            </div>
+                            <div class="custom-option" data-type="classic" data-price="13" data-name="Vegan Chocolate Chip Cookies" data-img="SlideShow/Vegan Chocolate Chip Cookies.jpg">
+                                <img src="SlideShow/Vegan Chocolate Chip Cookies.jpg">
+                                <div><b>Vegan Chocolate Chip Cookies</b><br><small>Classic - RM13</small></div>
+                            </div>
+
+
+                            <div class="custom-option" data-type="premium" data-price="15" data-name="Peppermint Black and White Cookies" data-img="SlideShow/Pappermintblack.jpg">
+                                <img src="SlideShow/Pappermintblack.jpg">
+                                <div><b>Peppermint Black and White Cookies</b><br><small>Premium - RM15</small></div>
+                            </div>
+                            <div class="custom-option" data-type="premium" data-price="15" data-name="Peppermint Bark" data-img="SlideShow/PeppermintBarkCookies.jpg">
+                                <img src="SlideShow/PeppermintBarkCookies.jpg">
+                                <div><b>Peppermint Bark</b><br><small>Premium - RM15</small></div>
+                            </div>
+                            <div class="custom-option" data-type="premium" data-price="14" data-name="Gluten-Free Chocolate Chip Oat" data-img="SlideShow/Gluten-Free Chocolate Chip Oat Cookies.jpg">
+                                <img src="SlideShow/Gluten-Free Chocolate Chip Oat Cookies.jpg">
+                                <div><b>Gluten-Free Chocolate Chip Oat</b><br><small>Premium - RM14</small></div>
+                            </div>
+                            <div class="custom-option" data-type="premium" data-price="15" data-name="Five-Spice Crackle" data-img="SlideShow/Five-Spice Crackle Cookies.jpg">
+                                <img src="SlideShow/Five-Spice Crackle Cookies.jpg">
+                                <div><b>Five-Spice Crackle</b><br><small>Premium - RM15</small></div>
+                            </div>
+
+
+
+                            <div class="custom-option" data-type="seasonal" data-price="13" data-name="Sparkly Red Velvet" data-img="SlideShow/Sparkly Red Velvet Cookies.jpg">
+                                <img src="SlideShow/Sparkly Red Velvet Cookies.jpg">
+                                <div><b>Sparkly Red Velvet</b><br><small>Seasonal - RM13</small></div>
+                            </div>
+                            <div class="custom-option" data-type="seasonal" data-price="15" data-name="Hot Chocolate" data-img="SlideShow/hotchocolatecookies.jpg">
+                                <img src="SlideShow/hotchocolatecookies.jpg">
+                                <div><b>Hot Chocolate</b><br><small>Seasonal - RM15</small></div>
+                            </div>
+                            <div class="custom-option" data-type="seasonal" data-price="15" data-name="Obscenely Chocolatey Chocolate" data-img="SlideShow/Obscenely Chocolatey Chocolate Cookies.jpg">
+                                <img src="SlideShow/Obscenely Chocolatey Chocolate Cookies.jpg">
+                                <div><b>Obscenely Chocolatey Chocolate</b><br><small>Seasonal - RM15</small></div>
+                            </div>
+                            <div class="custom-option" data-type="seasonal" data-price="15" data-name="Phantom Green Cookies" data-img="SlideShow/Black-and-White-and-Green Cookies.jpg">
+                                <img src="SlideShow/Black-and-White-and-Green Cookies.jpg">
+                                <div><b>Phantom Green Cookies</b><br><small>Seasonal - RM15</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity (per Box)</label>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" onclick="adjustQty(-1)">-</button>
+                        <input type="number" id="qtyInput" value="1" min="1" readonly class="qty-display">
+                        <button type="button" class="qty-btn" onclick="adjustQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-box">
+                        <label class="payment-label"><input type="radio" name="pay" checked> Online Banking</label>
+                        <label class="payment-label"><input type="radio" name="pay"> COD</label>
+                    </div>
+                </div>
+
+                <div class="total-display">
+                    <strong>Total: </strong><span id="totalPriceText">RM 0.00</span>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="btn-orange" onclick="resetForm()">Reset</button>
+                <button type="submit" class="btn-green">Confirm Order</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+<!-- Order Receipt -->
+<div id="receiptPopup" class="hidden">
+    <div class="receipt-card">
+        <h2>SweetBite Receipt</h2>
+        <div class="receipt-content">
+            <p><b>Name:</b> <span id="receiptName"></span></p>
+            <p><b>Email:</b> <span id="receiptEmail"></span></p>
+            <p><b>Phone:</b> <span id="receiptPhone"></span></p>
+            <p><b>Address:</b> <span id="receiptAddress"></span></p>
+            <hr>
+            <p><b>Cookie:</b> <span id="receiptCookie"></span></p>
+            <p><b>Category:</b> <span id="receiptCategory"></span></p>
+            <p><b>Quantity:</b> <span id="receiptQty"></span></p>
+            <p><b>Payment Method:</b> <span id="receiptPayment"></span></p>
+            <hr>
+            <p><b>Total:</b> <span id="receiptTotal"></span></p>
+        </div>
+        <button class="submit-btn" onclick="closeReceipt()">Close</button>
+    </div>
+</div>
+
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <p>© 2026 SweetBite Cookies</p>
+        <p>Email: <a href="mailto:shari.010867@gmail.com">sweetbite@gmail.com</a></p>
+    </div>
+</footer>
+<script>
+    const trigger = document.getElementById('selectTrigger');
+    const optionsMenu = document.getElementById('optionsList');
+    const selectedValContainer = document.getElementById('selectedVal');
+    const options = document.querySelectorAll('.custom-option');
+    const totalPriceText = document.getElementById('totalPriceText');
+    const qtyInput = document.getElementById('qtyInput');
+
+    let currentUnitPrice = 0;
+
+    trigger.addEventListener('click', () => {
+        optionsMenu.style.display = optionsMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (!document.getElementById('cookieDropdown').contains(e.target)) optionsMenu.style.display = 'none';
+    });
+
+    function updateTotalPrice() {
+        const qty = parseInt(qtyInput.value);
+        const total = currentUnitPrice * qty;
+        totalPriceText.innerText = `RM ${total.toFixed(2)}`;
+    }
+
+    function filterCookies() {
+        const type = document.getElementById('cookieTypeSelector').value;
+        options.forEach(opt => {
+            opt.style.display = (type === 'all' || opt.dataset.type === type) ? 'flex' : 'none';
+        });
+        selectedValContainer.innerHTML = '<span>Click to choose...</span>';
+        currentUnitPrice = 0;
+        updateTotalPrice();
+    }
+
+    options.forEach(opt => {
+        opt.addEventListener('click', function() {
+            currentUnitPrice = parseFloat(this.dataset.price);
+            selectedValContainer.innerHTML = `
+                <img src="${this.dataset.img}" class="dropdown-thumb">
+                <span>${this.dataset.name} (RM${this.dataset.price})</span>
+            `;
+            optionsMenu.style.display = 'none';
+            updateTotalPrice();
+        });
+    });
+
+    function adjustQty(val) {
+        let current = parseInt(qtyInput.value);
+        if (current + val >= 1) {
+            qtyInput.value = current + val;
+            updateTotalPrice();
+        }
+    }
+
+    function resetForm() {
+    document.getElementById('orderForm').reset();
+
+    selectedValContainer.innerHTML = '<span>Click to choose...</span>';
+    currentUnitPrice = 0;
+    updateTotalPrice();
+
+    filterCookies();
+    }
+
+
+    function handleOrderSubmit(e) {
+    e.preventDefault();
+    if(currentUnitPrice === 0) { 
+        alert("Please select a cookie first!"); 
+        return; 
+    }
+
+    const name = document.querySelector('input[type="text"]').value;
+    const email = document.querySelector('input[type="email"]').value;
+    const phone = document.querySelector('input[type="tel"]').value;
+    const address = document.querySelector('textarea').value;
+    const payment = document.querySelector('input[name="pay"]:checked').parentElement.innerText.trim();
+    const qty = qtyInput.value;
+    const cookieName = selectedValContainer.querySelector('span') ? selectedValContainer.querySelector('span').innerText : '';
+    const category = cookieName.includes('Classic') ? 'Classic' : cookieName.includes('Premium') ? 'Premium' : 'Seasonal';
+
+    document.getElementById('receiptName').innerText = name;
+    document.getElementById('receiptEmail').innerText = email;
+    document.getElementById('receiptPhone').innerText = phone;
+    document.getElementById('receiptAddress').innerText = address;
+    document.getElementById('receiptCookie').innerText = cookieName;
+    document.getElementById('receiptCategory').innerText = category;
+    document.getElementById('receiptQty').innerText = qty;
+    document.getElementById('receiptPayment').innerText = payment;
+    document.getElementById('receiptTotal').innerText = `RM ${(currentUnitPrice * qty).toFixed(2)}`;
+
+    document.getElementById('receiptPopup').style.display = 'flex';
+}
+
+function closeReceipt() {
+    document.getElementById('receiptPopup').style.display = 'none';
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('successPopup').style.display = 'none';
+}
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
